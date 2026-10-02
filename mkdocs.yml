@@ -10,9 +10,8 @@ nav:
   - Home: index.md
   - About: about.md
   - To Do List: todo-list.md
-  - Summary Criteria: summary-criteria.md
-  - Exclusion Criteria: exclusion-criteria.md
-  - Inclusion Criteria: inclusion-criteria.md
+  - Selection Criteria: selection-criteria.md
+  - PubMedBERT: pubmedbert.md
 
   - Workflow:
     - Intro: workflow/index.md
@@ -25,6 +24,7 @@ nav:
     - Convert CSV to JSON: workflow/csv-to-json.md
     - Data  Visualization: workflow/data-visualization.md
     - Embeddings: workflow/embeddings.md
+    - Fine-Tune PubMedBERT: workflow/fine-tune-pubmedbert.md
   
   - Data Viewers:
     - Intro: data-viewers/index.md
@@ -46,7 +46,7 @@ nav:
   - How We Built This Site: how-we-built-this-site.md
   - References: references.md
   - License: license.md
-  - Contact: contact.md
+  - Contacts: contact.md
  
 # CoderDojo Microsite Standards from here down
 

@@ -49,7 +49,11 @@ The scorer (`prostate-cancer-scorer.py`) evaluates papers on three criteria:
 - **Study quality** (40 pts): Peer review, proper endpoints (BRFS, OS, MFS, CSS), stratification (D'Amico, NCCN)
 - **Numerical criteria** (20 pts): Sample size (≥100 for low/int risk, ≥50 for high), follow-up (≥5 years), EBRT dose (≥72Gy)
 
-Treatment modalities and acceptance criteria are defined in `docs/summary-criteria.md`.
+Treatment modalities and acceptance criteria are defined in `docs/selection-criteria.md`.
+
+### Preferred Modeling Approach
+
+Fine-tuning PubMedBERT (`microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract`) is our preferred approach for new classification, extraction, and embedding work. Prefer it over adding more regex rules or TF-IDF-based methods. The existing regex scorer can supply weak labels, but validate them against a hand-labeled sample. See `docs/pubmedbert.md` for details.
 
 ### Data Flow
 
