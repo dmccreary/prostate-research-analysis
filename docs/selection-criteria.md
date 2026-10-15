@@ -18,18 +18,20 @@ All accepted treatments:
 3. Std EBRT
 4. ADT + Std EBRT
 5. Hypofx EBRT
-6. Ultrahypofx EBRT
-7. Protons
-8. LDR Brachy
-9. ADT + LDR Brachy
-10. EBRT + LDR Brachy
-11. ADT + EBRT + LDR Brachy
-12. HDR Brachy
-13. ADT + HDR Brachy
-14. EBRT + HDR Brachy
-15. ADT + EBRT + HDR Brachy
-16. Cryotherapy
-17. HIFU
+6. ADT + Hypofx EBRT
+7. Ultrahypofx EBRT
+8. ADT + Ultrahypofx EBRT
+9. Protons
+10. LDR Brachy
+11. ADT + LDR Brachy
+12. EBRT + LDR Brachy
+13. ADT + EBRT + LDR Brachy
+14. HDR Brachy
+15. ADT + HDR Brachy
+16. EBRT + HDR Brachy
+17. ADT + EBRT + HDR Brachy
+18. Cryotherapy
+19. HIFU
 
 ## Study Inclusion Criteria
 
@@ -41,6 +43,7 @@ All accepted treatments:
 6. Only articles from peer reviewed journals are included. Peer reviewed journals are those in which every article is first reviewed by an expert panel before publication. Presentations and/or posters do not meet criteria.
 7. An adequate number of patients must be included. Low-Risk accepted minimum number 100 patients. Intermediate-Risk accepted minimum number 100 patients. High-Risk accepted minimum number 50 patients.
 8. Minimum median follow up: 5 years. This is to ensure that patients were followed long enough to adequately evaluate the results long-term.
+9. **Study design** - Single-arm studies are acceptable. A paper does not need to be a comparative/multi-arm trial to be included, provided it meets all other criteria above.
 
 ## Study Exclusion Criteria
 
