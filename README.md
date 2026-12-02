@@ -3,6 +3,7 @@
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Documentation](https://img.shields.io/badge/docs-mkdocs-blue.svg)](https://dmccreary.github.io/prostate-research-analysis/)
+[![Zensical](https://img.shields.io/badge/Also%20builds%20with-Zensical-1a1a2e)](https://zensical.org)
 [![GitHub stars](https://img.shields.io/github/stars/dmccreary/prostate-research-analysis.svg)](https://github.com/dmccreary/prostate-research-analysis/stargazers)
 
 A comprehensive Python-based classifier for prostate cancer treatment research papers that automatically extracts, analyzes, and scores scientific articles based on treatment modalities and study quality criteria.
@@ -45,6 +46,7 @@ This project provides tools to systematically evaluate prostate cancer research 
    conda create -n doc-classifier python=3.8
    conda activate doc-classifier
    pip install pandas tqdm Bio chardet scikit-learn umap-learn numpy mkdocs mkdocs-material
+   pip install zensical  # also builds the docs site (the Rust-based successor to MkDocs)
    ```
 
 3. **Extract abstracts from PubMed**
@@ -131,6 +133,7 @@ This project builds upon several excellent open-source libraries:
 - **[UMAP](https://umap-learn.readthedocs.io/)** - Dimensionality reduction
 - **[MkDocs](https://www.mkdocs.org/)** - Documentation generation
 - **[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)** - Documentation theme
+- **[Zensical](https://zensical.org)** — the Rust-based successor to MkDocs, built by the Material for MkDocs team, which this project also builds with
 
 Special thanks to the [NCBI](https://www.ncbi.nlm.nih.gov/) for providing free access to PubMed data through their E-utilities API.
 
