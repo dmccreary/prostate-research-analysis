@@ -1,3 +1,7 @@
-# Welcome to the Prostrate Research Analysis Website
+---
+image: img/cover.png
+---
+
+# Welcome to the Prostate Research Analysis Website
 
 ![](./img/big-logo.png)

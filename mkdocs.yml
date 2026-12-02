@@ -9,7 +9,7 @@ edit_uri: 'blob/main/docs'
 nav:
   - Home: index.md
   - About: about.md
-  - To Do List: todo-list.md
+  - To Do List: todo.md
   - Selection Criteria: selection-criteria.md
   - PubMedBERT: pubmedbert.md
 
@@ -20,12 +20,15 @@ nav:
     - Python Setup: workflow/setup-python-with-conda.md
     - Run Script: workflow/run-abstract-extractor-script.md
     - Score Prompt: workflow/score-prompt.md
+    - Score Prompt V2: workflow/score-prompt-v2.md
     - Run Scorer: workflow/run-scorer.md
+    - Feedback on Scoring Rules: feedback-on-scoring-rules.md
     - Convert CSV to JSON: workflow/csv-to-json.md
     - Data  Visualization: workflow/data-visualization.md
+    - Sankey Diagram Prompt: workflow/sankey-diagram.md
     - Embeddings: workflow/embeddings.md
     - Fine-Tune PubMedBERT: workflow/fine-tune-pubmedbert.md
-  
+
   - Data Viewers:
     - Intro: data-viewers/index.md
     - Data Viewer v1: data-viewers/data-viewer-v1/index.md
@@ -36,6 +39,7 @@ nav:
     - Data Profiles: reports/data-profiles/index.md
     - Year Distribution: reports/data-profiles/year-distribution.md
     - Year Distribution Chart: reports/data-profiles/year-distribution-chart.md
+    - Baseline Model Report: reports/baseline-model-report.md
 
   - MicroSims:
     - Intro: sims/index.md
@@ -52,6 +56,13 @@ nav:
 
 theme:
   name: material
+  # `variant: classic` tells Zensical to render the Material-for-MkDocs look;
+  # mkdocs-material itself ignores this key (harmless under the old builder).
+  variant: classic
+  # overrides/main.html extends base.html's extrahead block for the social
+  # preview (og:image/twitter:image) meta tags, driven by each page's own
+  # `image:` frontmatter -- see overrides/main.html for the logic.
+  custom_dir: overrides
   extra_css:
     - styles/custom.css
   logo: img/logo.png
@@ -90,6 +101,15 @@ extra_css:
    - css/extra.css
 extra_javascript:
    - https://unpkg.com/mermaid@10/dist/mermaid.min.js
+
+# MkDocs-only guard: log a warning when someone previews this book with
+# `mkdocs serve`. This book is built and deployed with Zensical going
+# forward (see .github/workflows/docs.yml); Zensical never loads `hooks:`
+# entries, and this hook stays silent on `mkdocs build`, so
+# `mkdocs build --strict` is unaffected. Do NOT add page-output logic to a
+# hook -- see the social preview note on theme.custom_dir above.
+hooks:
+  - hooks/mkdocs_serve_warning.py
 #extra:
 #  analytics:
 #    provider: google

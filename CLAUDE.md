@@ -36,9 +36,13 @@ cd create-embedding && python create-embeddings.py
 
 ```bash
 mkdocs serve        # Local preview at http://127.0.0.1:8000
-mkdocs build        # Build static site
-mkdocs gh-deploy    # Deploy to GitHub Pages
+mkdocs build        # Build static site (mkdocs build --strict is the authoritative check)
+zensical build      # Build with Zensical, the Rust-based successor to MkDocs (faster local check)
 ```
+
+Deployment is automatic: a push to `main` triggers `.github/workflows/docs.yml`,
+which builds the site with `zensical build --clean` and publishes it to
+GitHub Pages via GitHub Actions. There is no `mkdocs gh-deploy` step anymore.
 
 ## Architecture
 

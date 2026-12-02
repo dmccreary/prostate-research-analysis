@@ -1,0 +1,47 @@
+"""MkDocs-only hook: warn when this book is previewed with `mkdocs serve`.
+
+This book is built and deployed with Zensical (the Rust-based successor to
+MkDocs from the Material for MkDocs team). MkDocs renders pages differently
+in one notable way: it does not rewrite relative `<iframe src>` paths the
+way Zensical does, so any MicroSim or interactive viewer later embedded via
+`<iframe>` from a top-level page could show up as a broken frame under
+`mkdocs serve`/`mkdocs build` while working correctly under Zensical. This
+repo's current interactive viewers (docs/data-viewers/) are linked with
+plain markdown links rather than iframes, so this gotcha does not apply
+today -- this hook is added defensively, matching the standard convention
+used across the author's other Zensical-built books, in case an iframe is
+added later.
+
+Zensical does not run `hooks:` from mkdocs.yml, so this only ever runs under
+MkDocs. The warning is emitted for `serve` only, never for `build`, so that
+`mkdocs build --strict` (the authoritative check) still passes cleanly.
+"""
+
+import logging
+import sys
+
+log = logging.getLogger("mkdocs.hooks.serve-warning")
+
+# One logical line per sentence group, no manual padding: in a terminal MkDocs'
+# log formatter wraps each line to the window width and indents continuation
+# lines itself, so hand-aligned text would end up double-indented.
+MESSAGE = (
+    "You are running `mkdocs serve`, but this book is built and deployed with "
+    "Zensical.\n"
+    "MkDocs renders it differently: it does not rewrite relative <iframe src> "
+    "paths the way Zensical does, so any MicroSim or interactive viewer later "
+    "embedded via an <iframe> from a top-level page could appear as a broken "
+    "frame in this preview.\n"
+    "Use `zensical serve` from the `zensical` conda env instead."
+)
+
+
+def _subcommand():
+    """The mkdocs subcommand actually typed: the first non-option argument."""
+    return next((arg for arg in sys.argv[1:] if not arg.startswith("-")), None)
+
+
+def on_startup(command, dirty):
+    # `mkdocs serve --clean` reports command == "build", so also check argv.
+    if command == "serve" or _subcommand() == "serve":
+        log.warning(MESSAGE)
