@@ -49,6 +49,8 @@ nav:
   - Glossary: glossary.md
   - How We Built This Site: how-we-built-this-site.md
   - References: references.md
+  - Appendices:
+    - Classification Models: appendices/classification-models.md
   - License: license.md
   - Contacts: contact.md
  
