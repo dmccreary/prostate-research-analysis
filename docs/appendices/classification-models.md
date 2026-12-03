@@ -188,6 +188,16 @@ For us, this means that **decision models complement PubMedBERT rather than repl
 5. **Choose probability cutoffs on our own data.** Do not assume the shipped probabilities are calibrated.
 6. **Check for dataset shortcuts.** Positive papers were collected by risk category and negative papers by publication year. Do not pass `risk_category` or `year_group` to any model.
 
+## Dataset Notes
+
+!!! warning "Known issues, not yet fixed"
+    We found these in `data/labeled-dataset.csv` on 3 December 2026 and have **deferred the fixes**. Keep them in mind when reading any accuracy figure.
+
+- **`year_group` is empty for all 120 accepted papers.** Only the 244 rejected papers have it. Use the `year` column to compare publication years. This affects the year check described in [Fine-Tuning PubMedBERT](../workflow/fine-tune-pubmedbert.md).
+- **`risk_category` is empty for all rejected papers.** Only accepted papers have it, so a split cannot be stratified by risk category across both labels.
+- **Publication year differs sharply by label.** Accepted papers date from 1999 to 2014. Rejected papers date from 2005 to 2022, and 128 of the 244 are from 2015 or later. A trained model could use clues about a paper's era to predict rejection.
+- **PMID [15774239](https://pubmed.ncbi.nlm.nih.gov/15774239/) is labeled both accepted and rejected.** The baseline script excludes it. The example code above does not.
+
 ## References
 
 - [TypeSafe's Jev explained](https://www.datacamp.com/blog/system-one-models-jev) (DataCamp)
